@@ -1,0 +1,27 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemewenjebeamer}[2026/12/02 v1.0 wenjebeamer]
+
+\DeclareOption*{\PassOptionsToPackage{\CurrentOption}{beamerthememetropolis}}
+\ProcessOptions\relax
+
+\RequirePackage{etoolbox}
+\RequirePackage{xspace}
+\RequirePackage{booktabs}
+\PassOptionsToPackage{scale=2}{ccicons}
+\RequirePackage{ccicons}
+\RequirePackage{pgfplots}
+\usepgfplotslibrary{dateplot}
+\RequirePackage{appendixnumberbeamer}
+
+\usetheme{metropolis}
+
+\patchcmd{\metropolis@block}%
+  {\begin{beamercolorbox}[vmode]{block body#1}}%
+  {\vskip 1ex\begin{beamercolorbox}[vmode]{block body#1}}%
+  {}{\PackageWarning{wenjebeamer}{block spacing patch failed}}
+
+\@ifundefined{themename}{%
+  \newcommand{\themename}{\textbf{\textsc{metropolis}}\xspace}%
+}{}
+
+\endinput
